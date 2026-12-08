@@ -1,203 +1,48 @@
-// Global variables
-let allPublications = [];
-let showingSelected = true;
-
-// Initialize the page
-document.addEventListener('DOMContentLoaded', function() {
-  // Load publications data
-  loadPublications();
-  
-  // Initialize animation delays for sections
-  const sections = document.querySelectorAll('section');
-  sections.forEach((section, index) => {
-    section.style.animationDelay = `${index * 0.1}s`;
-  });
-  
-  // Add event listener for toggle button
-  const toggleButton = document.getElementById('toggle-publications');
-  if (toggleButton) {
-    toggleButton.addEventListener('click', togglePublications);
+/* Sphère de points : onde de lumière qui traverse la sphère */
+(() => {
+  const cv = document.querySelector('.sphere');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const N = 2600, G = Math.PI * (3 - Math.sqrt(5)), pts = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * G;
+    pts.push([Math.cos(a) * r, y, Math.sin(a) * r]);
   }
-});
-
-// Load publications from JSON file
-function loadPublications() {
-  fetch('publications.json')
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Network response was not ok: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then(data => {
-      console.log("Publications loaded successfully:", data);
-      allPublications = data.publications;
-      renderPublications(true);
-    })
-    .catch(error => {
-      console.error('Error loading publications:', error);
-      // Create fallback publications display if JSON loading fails
-      displayFallbackPublications();
-    });
-}
-
-// Fallback if JSON loading fails
-function displayFallbackPublications() {
-  const container = document.getElementById('publications-container');
-  container.innerHTML = `Error loading publications.`;
-}
-
-// Toggle between showing all or selected publications
-function togglePublications() {
-  showingSelected = !showingSelected;
-  renderPublications(showingSelected);
-  
-  // Update button text
-  const toggleButton = document.getElementById('toggle-publications');
-  toggleButton.textContent = showingSelected ? 'Show All' : 'Show Selected';
-  const toggleHeader = document.getElementById('toggle-header');
-  toggleHeader.textContent = showingSelected ? 'Selected Publications' : 'All Publications';
-}
-
-// Render publications based on selection state
-function renderPublications(selectedOnly) {
-  const publicationsContainer = document.getElementById('publications-container');
-  publicationsContainer.innerHTML = '';
-  
-  const pubsToShow = selectedOnly ? 
-    allPublications.filter(pub => pub.selected === 1) : 
-    allPublications;
-  
-  pubsToShow.forEach(publication => {
-    const pubElement = createPublicationElement(publication);
-    publicationsContainer.appendChild(pubElement);
-  });
-}
-
-// Create HTML element for a publication
-function createPublicationElement(publication) {
-  const pubItem = document.createElement('div');
-  pubItem.className = 'publication-item';
-  
-  // Create thumbnail
-  const thumbnail = document.createElement('div');
-  thumbnail.className = 'pub-thumbnail';
-  thumbnail.onclick = () => openModal(publication.thumbnail);
-  
-  const thumbnailImg = document.createElement('img');
-  thumbnailImg.src = publication.thumbnail;
-  thumbnailImg.alt = `${publication.title} thumbnail`;
-  thumbnail.appendChild(thumbnailImg);
-  
-  // Create content container
-  const content = document.createElement('div');
-  content.className = 'pub-content';
-  
-  // Add title
-  const title = document.createElement('div');
-  title.className = 'pub-title';
-  title.textContent = publication.title;
-  content.appendChild(title);
-  
-  // Add authors with highlight
-  const authors = document.createElement('div');
-  authors.className = 'pub-authors';
-  
-  // Format authors with highlighting
-  let authorsHTML = '';
-  publication.authors.forEach((author, index) => {
-    if (author.includes('Author 3')) { // TODO: Highlight specific author
-      authorsHTML += `<span class="highlight-name">${author}</span>`;
-    } else {
-      authorsHTML += author;
-    }
-    
-    if (index < publication.authors.length - 1) {
-      authorsHTML += ', ';
-    }
-  });
-  
-  authors.innerHTML = authorsHTML;
-  content.appendChild(authors);
-  
-  // Add venue with award if present
-  const venueContainer = document.createElement('div');
-  venueContainer.className = 'pub-venue-container';
-  
-  const venue = document.createElement('div');
-  venue.className = 'pub-venue';
-  venue.textContent = publication.venue;
-  venueContainer.appendChild(venue);
-  
-  // Add award if it exists
-  if (publication.award && publication.award.length > 0) {
-    const award = document.createElement('div');
-    award.className = 'pub-award';
-    award.textContent = publication.award;
-    venueContainer.appendChild(award);
+  let size = 0, dpr = 1;
+  const PERIOD = 7, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    size = cv.clientWidth;
+    cv.width = cv.height = Math.round(size * dpr);
   }
-  
-  content.appendChild(venueContainer);
-  
-  // Add links if they exist
-  if (publication.links) {
-    const links = document.createElement('div');
-    links.className = 'pub-links';
-    
-    if (publication.links.pdf) {
-      const pdfLink = document.createElement('a');
-      pdfLink.href = publication.links.pdf;
-      pdfLink.textContent = '[PDF]';
-      links.appendChild(pdfLink);
-    }
-    
-    if (publication.links.code) {
-      const codeLink = document.createElement('a');
-      codeLink.href = publication.links.code;
-      codeLink.textContent = '[Code]';
-      links.appendChild(codeLink);
-    }
-    
-    if (publication.links.project) {
-      const projectLink = document.createElement('a');
-      projectLink.href = publication.links.project;
-      projectLink.textContent = '[Project Page]';
-      links.appendChild(projectLink);
-    }
-    
-    content.appendChild(links);
+  function origin(k) {
+    const a = k * 2.399, y = Math.sin(k * 1.7) * .8, r = Math.sqrt(1 - y * y);
+    return [Math.cos(a) * r, y, Math.sin(a) * r];
   }
-  
-  // Assemble the publication item
-  pubItem.appendChild(thumbnail);
-  pubItem.appendChild(content);
-  
-  return pubItem;
-}
-
-// Modal functionality for viewing original images
-function openModal(imageSrc) {
-  const modal = document.getElementById('imageModal');
-  const modalImg = document.getElementById('modalImage');
-  modal.style.display = "block";
-  setTimeout(() => {
-    modal.classList.add('show');
-  }, 10);
-  modalImg.src = imageSrc;
-}
-
-function closeModal() {
-  const modal = document.getElementById('imageModal');
-  modal.classList.remove('show');
-  setTimeout(() => {
-    modal.style.display = "none";
-  }, 300);
-}
-
-// Close modal when clicking outside the image
-window.onclick = function(event) {
-  const modal = document.getElementById('imageModal');
-  if (event.target == modal) {
-    closeModal();
+  function draw(t) {
+    const k = Math.floor(t / PERIOD), tau = (t % PERIOD) / PERIOD, o = origin(k);
+    const front = tau * 3.6, ry = t * .12, tx = .38;
+    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(tx), sx = Math.sin(tx);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = '#f2f0ed';
+    const u = Math.max(1, size / 440), R = size * .38, c = size / 2, fade = Math.sin(Math.PI * Math.min(tau * 1.15, 1));
+    for (const [px, py, pz] of pts) {
+      const d = Math.acos(Math.max(-1, Math.min(1, px * o[0] + py * o[1] + pz * o[2])));
+      const w = Math.exp(-Math.pow((d - front) / .28, 2)) * fade;
+      const s = 1 + .07 * w;
+      const x = px * cy + pz * sy, z = -px * sy + pz * cy;
+      const y2 = py * cx - z * sx, z2 = py * sx + z * cx;
+      const depth = (z2 + 1) / 2;
+      ctx.globalAlpha = Math.min(1, .12 + .55 * depth * depth + .45 * w);
+      ctx.beginPath();
+      ctx.arc(c + x * R * s, c + y2 * R * s, (.5 + .6 * depth + 1.3 * w) * u, 0, 6.2832);
+      ctx.fill();
+    }
   }
-}
+  fit();
+  addEventListener('resize', () => { fit(); if (still) draw(2); });
+  if (still) { draw(2); return; }
+  const t0 = performance.now();
+  (function loop(now) { draw((now - t0) / 1000); requestAnimationFrame(loop); })(t0);
+})();

@@ -1,181 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Electronics and Computer Science student focused on hardware security for embedded systems and biomedical implants.">
-    <meta name="keywords" content="Hardware Security, Embedded Systems, Cryptography, Biomedical Implants, Human Augmentation">
-    <meta name="author" content="Uriel">
-    <meta property="og:title" content="Uriel">
-    <meta property="og:description" content="Electronics and Computer Science student focused on hardware security for embedded systems and biomedical implants.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://github.io">
-    <meta property="og:image" content="https://github.ioimage/profil.jpg">
-    <title>Uriel</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;500;600&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Uriel">
+  <meta property="og:type" content="website">
+  <title>Uriel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..500&family=Newsreader:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-    <header>
-        <div class="header-content">
-            <h1>Uriel</h1>
-            <p>Student</p>
-            <div class="social-links-header">
-                <!--<a href="#"><i class="fas fa-graduation-cap"></i>Google Scholar</a> -->
-                <a href="https://www.linkedin.com/in/urielmoriarty" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>LinkedIn</a>
-                <!-- <a href="#"><i class="fab fa-github"></i>GitHub</a> -->
-                <a href="mailto:urielmrty@proton.me"><i class="fas fa-envelope"></i>Email</a>
-            </div>
+  <header class="hero">
+    <div class="intro">
+      <div class="id">
+        <div class="header-image"><img src="images/profile.jpg" alt="Profile photo"></div>
+        <div>
+          <h1>Uriel</h1>
+          <p class="role">Student</p>
         </div>
-        <div class="header-image">
-            <img src="images/profile.jpg" alt="Profile Photo">
-        </div>
-    </header>
-
-    <main>
-        <section id="about">
-            <p>I am an Electronics and Computer Science student passionate about human augmentation and emerging technologies, specializing in the hardware security of critical embedded systems.</a>.</p>
-            <p>My interests focus particularly on protecting biomedical implants and connected prosthetics. I explore vulnerability analysis through physical signals as well as embedded cryptography, aiming to design security mechanisms tailored to the strict hardware and power constraints of these devices.</p>
-        </section>
-
-        
-
-       
-
-        <section>
-  <h2>Latest Publications</h2>
-
-  <!-- Projet 1 -->
-
-  <a href="cortex-m4.html" class="qed-item">
-    <div class="qed-box" style="background-color: #000000;">
-      <canvas class="particle-img" data-src="images/cortex-m4.png"></canvas>
+      </div>
+      <p>I am an Electronics and Computer Science student passionate about human augmentation and emerging technologies, specializing in the hardware security of critical embedded systems.</p>
+      <p>My interests focus on protecting biomedical implants and connected prosthetics.</p>
+      <div class="social-links-header">
+        <a href="https://www.linkedin.com/in/urielmoriarty" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:urielmrty@proton.me">Email</a>
+      </div>
     </div>
-    <div class="qed-date">2026 · Internship</div>
-    <div class="qed-title">Cryptographic Algorithm Acceleration and Benchmarking on ARM Cortex-M4</div>
-  </a>
+    <canvas class="sphere" aria-hidden="true"></canvas>
+  </header>
 
-  <!-- Projet 2 (un simple copier-coller en dessous) -->
-  <a href="neuronal-signal.html" class="qed-item">
-    <div class="qed-box"style="background-color: #000000;">
-      <canvas class="particle-img" data-src="images/neural.png"></canvas>
-    </div>
-    <div class="qed-date">2026 · Personal Research Project</div>
-    <div class="qed-title">DIANA - Detection of Information Anomalies through Neural Analysis</div>
-  </a>
-</section>
+  <main>
+    <section id="publications">
+      <h2>Latest Publications</h2>
+      <ul class="pubs">
+        <li>
+          <a href="cortex-m4.html">
+            <span>
+              <span class="pub-title">Cryptographic Algorithm Acceleration and Benchmarking on ARM Cortex-M4</span>
+              <span class="pub-kind">Internship</span>
+            </span>
+            <span class="pub-year">2026</span>
+          </a>
+        </li>
+        <li>
+          <a href="neuronal-signal.html">
+            <span>
+              <span class="pub-title">DIANA - Detection of Information Anomalies through Neural Analysis</span>
+              <span class="pub-kind">Personal Research Project</span>
+            </span>
+            <span class="pub-year">2026</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
 
+  <footer>
+    <p>Last updated: November 2026 by Uriel</p>
+  </footer>
 
-        
-
-        
-
-        
-    </main>
-
-    <footer>
-        <p>Last updated: November 2026 by Uriel</p>
-    </footer>
-
-    <div id="imageModal" class="modal">
-        <span class="modal-close" onclick="closeModal()">&times;</span>
-        <img class="modal-content" id="modalImage">
-    </div>
-    <script src="scripts.js"></script>
-
-<script>
-(function() {
-  document.querySelectorAll('.particle-img').forEach((canvas) => {
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    img.src = canvas.dataset.src;
-
-    let particles = [];
-    let isHovered = false;
-    let w = 0, h = 0;
-
-    img.onload = function() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.max(window.devicePixelRatio || 1, 2); // Force au minimum le rendu Retina 2x
-      w = rect.width || 400;
-      h = rect.height || 150;
-
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      ctx.scale(dpr, dpr);
-      ctx.imageSmoothingEnabled = false; // Garde le tranchant net des pixels tramés
-
-      const scale = Math.max(w / img.width, h / img.height);
-      const drawW = img.width * scale;
-      const drawH = img.height * scale;
-      const ox = (w - drawW) / 2;
-      const oy = (h - drawH) / 2;
-
-      ctx.drawImage(img, ox, oy, drawW, drawH);
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      ctx.clearRect(0, 0, w, h);
-
-      // Densité équilibrée mais ultra-nette
-      const gap = 2.5;
-      for (let y = 0; y < h; y += gap) {
-        for (let x = 0; x < w; x += gap) {
-          const px = Math.floor(x * dpr);
-          const py = Math.floor(y * dpr);
-          const idx = (py * canvas.width + px) * 4;
-          if (data[idx] > 80) {
-            const angle = Math.random() * Math.PI * 2;
-            const force = 12 + Math.random() * 40;
-            particles.push({
-              x: x, y: y, baseX: x, baseY: y,
-              scatterX: x + Math.cos(angle) * force,
-              scatterY: y + Math.sin(angle) * force
-            });
-          }
-        }
-      }
-      animate();
-    };
-
-    const card = canvas.closest('.qed-item') || canvas;
-    card.addEventListener('mouseenter', () => {
-      isHovered = true;
-      particles.forEach(p => {
-        const angle = Math.random() * Math.PI * 2;
-        const force = 12 + Math.random() * 40;
-        p.scatterX = p.baseX + Math.cos(angle) * force;
-        p.scatterY = p.baseY + Math.sin(angle) * force;
-      });
-    });
-
-    card.addEventListener('mouseleave', () => {
-      isHovered = false;
-    });
-
-    function animate() {
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#ffffff';
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        const targetX = isHovered ? p.scatterX : p.baseX;
-        const targetY = isHovered ? p.scatterY : p.baseY;
-
-        p.x += (targetX - p.x) * 0.05;
-        p.y += (targetY - p.y) * 0.05;
-        ctx.fillRect(p.x, p.y, 1.5, 1.5);
-      }
-      requestAnimationFrame(animate);
-    }
-  });
-})();
-</script>
-
-
-
-
+  <script src="scripts.js"></script>
 </body>
 </html>
